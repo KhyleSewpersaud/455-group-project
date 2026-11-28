@@ -113,8 +113,23 @@ def main():
     )
 
     best_solution = result["best_solution"]
-    print(best_solution, "\n")
+    best_fitness = result["best_fitness"]
+    best_gen = result["best_generation"]
+
+    # Benchmark against standard QWERTY
+    qwerty = list("QWERTYUIOPASDFGHJKLZXCVBNM")
+    qwerty_fitness = fitness_keyboard(qwerty)
+    reduction = ((abs(qwerty_fitness) - abs(best_fitness)) / abs(qwerty_fitness)) * 100
+
+    print("\n" + "=" * 55)
+    print("EVOLUTIONARY KEYBOARD OPTIMIZER RESULTS")
+    print("=" * 55)
+    print(f"Baseline QWERTY Penalty: {abs(qwerty_fitness)} (Fitness: {qwerty_fitness})")
+    print(f"Best Evolved Penalty:    {abs(best_fitness)} (Fitness: {best_fitness}) [Found at Gen {best_gen}]")
+    print(f"Movement Penalty Reduction vs QWERTY: {reduction:.2f}%\n")
+    print("Best Evolved Layout Phenotype:")
     display_keyboard(best_solution)
+    print("=" * 55)
 
 
 if __name__ == "__main__":
